@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoMaster 11: Guía Maestra de Inflación</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #0f172a; color: #f1f5f9; overflow-x: hidden; }
+        .step-content { display: none; animation: slideIn 0.4s ease-out forwards; }
+        .step-content.active { display: block; }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+        .glass { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); }
+        input[type=range] { accent-color: #3b82f6; }
+        #game-container { width: 100%; height: 300px; background: #020617; position: relative; overflow: hidden; border-radius: 1rem; border: 2px solid #1e293b; }
+        .entity { position: absolute; transition: top 0.05s linear; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <!-- Header Fijo -->
+    <header class="max-w-4xl mx-auto mb-8 flex justify-between items-center bg-slate-900/50 p-4 rounded-2xl border border-slate-800">
+        <div>
+            <h1 class="text-xl font-black bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent">ECOMASTER v3.0</h1>
+            <p class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Grado 11° - Economía Política</p>
+        </div>
+        <div class="text-right">
+            <span class="text-xs text-slate-400 block uppercase">Progreso</span>
+            <div class="w-32 h-2 bg-slate-800 rounded-full mt-1 overflow-hidden">
+                <div id="progress-bar" class="h-full bg-blue-500 transition-all duration-500" style="width: 20%;"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto">
+        
+        <!-- PASO 1: CONCEPTOS Y TIPOS -->
+        <section id="step-1" class="step-content active">
+            <div class="glass p-8 rounded-3xl mb-6">
+                <h2 class="text-3xl font-bold mb-4">1. Fundamentos de la Inflación</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="space-y-4">
+                        <div class="bg-blue-500/10 p-4 rounded-xl border border-blue-500/20">
+                            <h3 class="text-blue-400 font-bold mb-2">¿Qué es?</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">Es el aumento generalizado y sostenido de los precios. No es que "un producto suba", es que el **valor del dinero baja**.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-emerald-400 font-bold mb-2 uppercase text-xs tracking-wider">Tipos de Inflación</h3>
+                            <ul class="text-sm space-y-2 text-slate-400">
+                                <li><strong class="text-slate-200">Deflación:</strong> Caída generalizada de precios (negativa).</li>
+                                <li><strong class="text-slate-200">Moderada:</strong> Menos del 10% anual.</li>
+                                <li><strong class="text-slate-200">Galopante:</strong> Dos o tres dígitos (ej. 20%, 100%).</li>
+                                <li><strong class="text-slate-200">Hiperinflación:</strong> Más del 50% mensual.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="bg-slate-800/50 p-6 rounded-2xl border border-slate-700">
+                        <h3 class="text-slate-200 font-bold mb-4">Componentes del IPC</h3>
+                        <p class="text-xs text-slate-400 mb-4">La canasta básica mide productos esenciales:</p>
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs p-2 bg-slate-900/50 rounded"><span>🏠 Vivienda</span> <span class="text-blue-400">32%</span></div>
+                            <div class="flex justify-between text-xs p-2 bg-slate-900/50 rounded"><span>🍲 Alimentos</span> <span class="text-blue-400">15%</span></div>
+                            <div class="flex justify-between text-xs p-2 bg-slate-900/50 rounded"><span>🚌 Transporte</span> <span class="text-blue-400">13%</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PASO 2: LABORATORIO DINÁMICO -->
+        <section id="step-2" class="step-content">
+            <div class="glass p-8 rounded-3xl mb-6">
+                <h2 class="text-3xl font-bold mb-2">2. Laboratorio de Causas</h2>
+                <p class="text-slate-400 mb-8 text-sm">Ajusta los sliders para ver cómo se comportan los precios.</p>
+                
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-8">
+                        <div class="space-y-4">
+                            <label class="flex justify-between font-bold text-sm"><span>🛒 Demanda (Consumo)</span> <span id="v-dem" class="text-blue-400">50%</span></label>
+                            <input type="range" id="in-dem" min="1" max="100" value="50" class="w-full" oninput="updateLab()">
+                        </div>
+                        <div class="space-y-4">
+                            <label class="flex justify-between font-bold text-sm"><span>📦 Oferta (Producción)</span> <span id="v-ofe" class="text-emerald-400">50%</span></label>
+                            <input type="range" id="in-ofe" min="1" max="100" value="50" class="w-full" oninput="updateLab()">
+                        </div>
+                    </div>
+                    <div class="text-center p-8 bg-slate-900/80 rounded-full w-64 h-64 mx-auto flex flex-col justify-center border-4 border-slate-800 shadow-2xl">
+                        <span class="text-[10px] text-slate-500 uppercase font-bold">Precio Mercado</span>
+                        <div id="lab-price" class="text-5xl font-black my-2">$100</div>
+                        <div id="lab-status" class="text-[10px] font-bold px-3 py-1 rounded-full bg-slate-800">Equilibrio</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PASO 3: EL JUEGO ARCADE -->
+        <section id="step-3" class="step-content">
+            <div class="glass p-8 rounded-3xl mb-6">
+                <div class="flex justify-between items-end mb-6">
+                    <div>
+                        <h2 class="text-3xl font-bold">3. Infla-Game</h2>
+                        <p class="text-slate-400 text-sm">Recoge billetes 💵 para ahorrar, esquiva globos 🎈 que inflan precios.</p>
+                    </div>
+                    <div class="text-2xl font-black text-emerald-400">Pts: <span id="game-score">0</span></div>
+                </div>
+                
+                <div id="game-container">
+                    <div id="game-overlay" class="absolute inset-0 z-20 flex flex-col items-center justify-center bg-slate-900/90 text-center">
+                        <h3 class="text-xl font-bold mb-4">¿Listo para proteger tu ahorro?</h3>
+                        <p class="text-xs text-slate-400 mb-6 px-12">Usa las flechas ← → o toca los lados de la pantalla.</p>
+                        <button onclick="initGame()" class="bg-blue-600 px-8 py-3 rounded-full font-bold hover:bg-blue-500 transition-all">INICIAR MISIÓN</button>
+                    </div>
+                    <div id="player" class="absolute bottom-4 left-1/2 -translate-x-1/2 text-4xl select-none">🏦</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PASO 4: RETO Y REPORTE -->
+        <section id="step-4" class="step-content">
+            <div class="glass p-8 rounded-3xl mb-6">
+                <h2 class="text-3xl font-bold mb-6 text-emerald-400">4. Guía de Reto Final</h2>
+                <div class="bg-slate-800/50 p-6 rounded-2xl border-l-4 border-emerald-500 mb-8">
+                    <h3 class="font-bold mb-2">Misión: El Analista</h3>
+                    <p class="text-sm text-slate-300 italic">"Los precios de la canasta básica han subido un 12% este mes. El Banco Central debe decidir si sube las tasas de interés o las baja."</p>
+                    <div class="mt-4 space-y-4">
+                        <p class="text-xs font-bold uppercase text-slate-500">Tu Desafío:</p>
+                        <ul class="text-xs space-y-2">
+                            <li>✅ Identifica si es inflación por demanda o costos.</li>
+                            <li>✅ Explica qué pasaría con tu capacidad de ahorro.</li>
+                            <li>✅ Propón una solución desde el consumo responsable.</li>
+                        </ul>
+                    </div>
+                </div>
+                <textarea id="reflexion" class="w-full h-32 bg-slate-900 border border-slate-700 rounded-xl p-4 text-sm focus:border-blue-500 outline-none transition-all" placeholder="Escribe aquí tu análisis crítico..."></textarea>
+                <button onclick="downloadReport()" class="w-full mt-6 bg-emerald-600 py-4 rounded-xl font-bold hover:bg-emerald-500 transition-all flex items-center justify-center gap-2">
+                    💾 GENERAR REPORTE DE APRENDIZAJE
+                </button>
+            </div>
+        </section>
+
+        <!-- Navegación -->
+        <footer class="flex justify-between gap-4 mt-8">
+            <button id="prevBtn" onclick="changeStep(-1)" class="px-8 py-3 rounded-xl font-bold bg-slate-800 text-slate-400 opacity-50 cursor-not-allowed">Anterior</button>
+            <div class="flex gap-2 items-center" id="zoom-controls">
+                <button onclick="zoom(0.9)" class="p-2 bg-slate-800 rounded">➖</button>
+                <span class="text-[10px] font-bold">ZOOM</span>
+                <button onclick="zoom(1.1)" class="p-2 bg-slate-800 rounded">➕</button>
+            </div>
+            <button id="nextBtn" onclick="changeStep(1)" class="px-8 py-3 rounded-xl font-bold bg-blue-600 hover:bg-blue-500 transition-all">Siguiente</button>
+        </footer>
+    </main>
+
+    <script>
+        // --- CONTROL DE PASOS ---
+        let currentStep = 1;
+        const totalSteps = 4;
+
+        function changeStep(dir) {
+            if (dir === 1 && currentStep < totalSteps) {
+                currentStep++;
+            } else if (dir === -1 && currentStep > 1) {
+                currentStep--;
+            }
+            updateUI();
+        }
+
+        function updateUI() {
+            document.querySelectorAll('.step-content').forEach((el, idx) => {
+                el.classList.toggle('active', idx + 1 === currentStep);
+            });
+            
+            const progress = (currentStep / totalSteps) * 100;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            prevBtn.disabled = currentStep === 1;
+            prevBtn.className = currentStep === 1 ? 'px-8 py-3 rounded-xl font-bold bg-slate-800 text-slate-400 opacity-50' : 'px-8 py-3 rounded-xl font-bold bg-slate-800 text-white';
+            
+            if(currentStep === totalSteps) {
+                nextBtn.innerText = "Finalizar";
+                nextBtn.classList.replace('bg-blue-600', 'bg-emerald-600');
+            } else {
+                nextBtn.innerText = "Siguiente";
+                nextBtn.classList.replace('bg-emerald-600', 'bg-blue-600');
+            }
+        }
+
+        // --- ZOOM ---
+        let currentZoom = 1;
+        function zoom(val) {
+            currentZoom *= val;
+            document.querySelector('main').style.transform = `scale(${currentZoom})`;
+            document.querySelector('main').style.transformOrigin = 'top center';
+        }
+
+        // --- LABORATORIO ---
+        function updateLab() {
+            const d = parseInt(document.getElementById('in-dem').value);
+            const o = parseInt(document.getElementById('in-ofe').value);
+            document.getElementById('v-dem').innerText = d + '%';
+            document.getElementById('v-ofe').innerText = o + '%';
+
+            const price = Math.round((d / o) * 100);
+            const priceEl = document.getElementById('lab-price');
+            const statusEl = document.getElementById('lab-status');
+
+            priceEl.innerText = `$${price}`;
+            if(price > 115) {
+                priceEl.className = "text-5xl font-black my-2 text-rose-500";
+                statusEl.innerText = "Inflación por Demanda";
+                statusEl.className = "text-[10px] font-bold px-3 py-1 rounded-full bg-rose-500/20 text-rose-400";
+            } else if(price < 85) {
+                priceEl.className = "text-5xl font-black my-2 text-blue-400";
+                statusEl.innerText = "Deflación";
+                statusEl.className = "text-[10px] font-bold px-3 py-1 rounded-full bg-blue-500/20 text-blue-400";
+            } else {
+                priceEl.className = "text-5xl font-black my-2 text-white";
+                statusEl.innerText = "Estabilidad";
+                statusEl.className = "text-[10px] font-bold px-3 py-1 rounded-full bg-slate-800 text-slate-400";
+            }
+        }
+
+        // --- JUEGO ---
+        let score = 0;
+        let gameActive = false;
+        const player = document.getElementById('player');
+        let playerX = 50;
+
+        function initGame() {
+            document.getElementById('game-overlay').classList.add('hidden');
+            gameActive = true;
+            score = 0;
+            document.getElementById('game-score').innerText = "0";
+            gameLoop();
+        }
+
+        function gameLoop() {
+            if(!gameActive) return;
+            spawnEntity();
+            setTimeout(gameLoop, 800);
+        }
+
+        function spawnEntity() {
+            const el = document.createElement('div');
+            const isGood = Math.random() > 0.4;
+            el.className = 'entity text-3xl select-none';
+            el.innerText = isGood ? '💵' : '🎈';
+            el.style.left = Math.random() * 90 + '%';
+            el.style.top = '0px';
+            document.getElementById('game-container').appendChild(el);
+
+            let pos = 0;
+            const fall = setInterval(() => {
+                pos += 4;
+                el.style.top = pos + 'px';
+
+                // Colisión
+                const pRect = player.getBoundingClientRect();
+                const eRect = el.getBoundingClientRect();
+
+                if (pRect.left < eRect.right && pRect.right > eRect.left && pRect.top < eRect.bottom && pRect.bottom > eRect.top) {
+                    clearInterval(fall);
+                    el.remove();
+                    if(isGood) score += 10; else score = Math.max(0, score - 20);
+                    document.getElementById('game-score').innerText = score;
+                }
+
+                if(pos > 300) { clearInterval(fall); el.remove(); }
+            }, 30);
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if(e.key === 'ArrowLeft') playerX = Math.max(5, playerX - 8);
+            if(e.key === 'ArrowRight') playerX = Math.min(95, playerX + 8);
+            player.style.left = playerX + '%';
+        });
+
+        // Soporte táctico para el juego
+        document.getElementById('game-container').addEventListener('touchstart', (e) => {
+            const touchX = e.touches[0].clientX;
+            const center = window.innerWidth / 2;
+            if(touchX < center) playerX = Math.max(5, playerX - 10);
+            else playerX = Math.min(95, playerX + 10);
+            player.style.left = playerX + '%';
+        });
+
+        // --- REPORTE ---
+        function downloadReport() {
+            const text = document.getElementById('reflexion').value;
+            if(!text) return alert("Por favor, escribe tu reflexión antes de generar el reporte.");
+            
+            const content = `REPORTE ECONÓMICO FINAL\n\nPuntaje en Juego: ${score}\nReflexión Crítica:\n${text}\n\nEvaluación: El estudiante ha completado los módulos de fundamentos, simulación de mercado y gestión de riesgo inflacionario.`;
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Reporte_Economia_11.txt';
+            a.click();
+        }
+    </script>
+</body>
+</html>
